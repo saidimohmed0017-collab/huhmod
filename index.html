@@ -1,27 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" id="codm-root" dir="ltr">
+<html lang="en" id="html-root" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CODM - Exclusive Reward Portal</title>
+<title>BIGOMOD</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<link rel="icon" href="https://www.callofduty.com/cdn/codm/zpHm2flUeC/images/favicon.ico">
+<link rel="icon" href="https://cdn.renderhub.com/kma/call-of-duty-mobile-logos/call-of-duty-mobile-logos-07.jpg">
 <style>
 :root {
-    --gold: #fbc531;
-    --gold-glow: rgba(251, 197, 49, 0.4);
     --yellow: #f5c400;
     --yellow-glow: rgba(245, 196, 0, 0.35);
-    --bg-dark: #020408;
-    --box-bg: rgba(10, 14, 20, 0.95);
-    --border-color: rgba(251, 197, 49, 0.3);
-    --text-color: #f5f6fa;
-    --muted: #718093;
+    --dark-bg: #03060a;
+    --panel-bg: rgba(12, 17, 24, 0.75);
+    --border: rgba(255, 255, 255, 0.1);
+    --border-hover: rgba(245, 196, 0, 0.4);
     --text-muted: #8b98a5;
-    --green: #4cd137;
-    --gray-btn: #353b48;
+    --accent-red: #ff334b;
+    --mythic-red: #ff2244;
 }
 
 * {
@@ -32,291 +29,905 @@
 
 body {
     min-height: 100vh;
-    color: var(--text-color);
+    color: #ffffff;
     font-family: 'Oswald', 'Cairo', sans-serif;
-    background: var(--bg-dark);
+    background: var(--dark-bg);
     overflow-x: hidden;
     position: relative;
     user-select: none;
-    display: flex;
-    flex-direction: column;
 }
 
-/* خلفية تفاعلية */
-.bg-img {
-    position: fixed;
-    inset: 0;
-    z-index: -4;
-    background: url('https://wallpapercave.com/wp/wp5446312.jpg') center/cover no-repeat;
-    filter: brightness(0.3) contrast(1.15);
-}
+/* ========================================================== */
+/*                      BACKGROUND LAYERS                     */
+/* ========================================================== */
 
-.bg-gradient {
+.bg-layer {
     position: fixed;
     inset: 0;
     z-index: -3;
-    background: radial-gradient(circle at center, rgba(251, 197, 49, 0.08) 0%, rgba(2, 4, 8, 0.95) 80%);
+    background: url('https://i.ibb.co/9kRy476S/call-of-duty-mobile-ghost-wallpaper-by-atherv19-df5y04t-375w-2x.jpg') center/cover no-repeat;
+    filter: brightness(0.35) contrast(1.1);
+    transform: scale(1.02);
+}
+
+.bg-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: 
+        radial-gradient(circle at 50% 20%, rgba(245, 196, 0, 0.12), transparent 45%),
+        linear-gradient(180deg, rgba(3, 6, 10, 0.5) 0%, #03060a 100%);
 }
 
 .bg-grid {
     position: fixed;
     inset: 0;
-    z-index: -2;
+    z-index: -1;
     pointer-events: none;
     background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
     background-size: 40px 40px;
 }
 
-/* شريط اللغة العلوي */
-.top-nav {
+/* ========================================================== */
+/*                   NAVBAR & LANG SWITCHER                   */
+/* ========================================================== */
+
+.navbar {
     width: 100%;
-    max-width: 500px;
+    max-width: 600px;
     margin: 0 auto;
     padding: 20px 20px 0;
     display: flex;
     justify-content: flex-end;
 }
 
-.lang-btn {
-    background: rgba(20, 25, 35, 0.9);
-    border: 1px solid var(--border-color);
-    color: var(--gold);
-    padding: 8px 18px;
-    border-radius: 30px;
-    font-family: 'Cairo', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 700;
-    cursor: pointer;
+.lang-switcher-container {
+    position: relative;
+    z-index: 1000;
+}
+
+.lang-pill {
+    padding: 8px 16px;
     display: flex;
     align-items: center;
     gap: 8px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-    transition: 0.3s;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: rgba(10, 15, 22, 0.8);
+    backdrop-filter: blur(12px);
+    color: #e0e0e0;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.25s ease;
 }
 
-.lang-btn:hover {
-    border-color: var(--gold);
-    box-shadow: 0 0 15px var(--gold-glow);
+.lang-pill:hover {
+    border-color: var(--yellow);
+    box-shadow: 0 0 15px var(--yellow-glow);
 }
 
-/* الحاوية الرئيسية */
-.main-wrapper {
-    flex: 1;
+.lang-pill i {
+    color: var(--yellow);
+}
+
+.lang-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 130px;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(10, 15, 22, 0.95);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.lang-switcher-container.active .lang-dropdown {
+    display: block;
+    animation: fadeIn 0.2s ease;
+}
+
+.lang-dropdown div {
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.8rem;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.lang-dropdown div:hover {
+    color: #000;
+    background: var(--yellow);
+    font-weight: 700;
+}
+
+/* ========================================================== */
+/*                         MAIN HERO                          */
+/* ========================================================== */
+
+.hero {
+    min-height: calc(100vh - 80px);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px 16px;
+    padding: 20px 16px 60px;
 }
 
-.content-box {
+.container {
     width: 100%;
-    max-width: 440px;
-    background: var(--box-bg);
-    border: 2px solid var(--border-color);
-    border-radius: 24px;
-    padding: 30px 22px;
+    max-width: 480px;
+    margin: auto;
     text-align: center;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.8), inset 0 0 20px rgba(251, 197, 49, 0.05);
+}
+
+.logo-wrap {
     position: relative;
-    backdrop-filter: blur(15px);
+    display: inline-block;
+    margin-bottom: 16px;
 }
 
-.content-box::before {
-    content: '';
+.logo-wrap::before {
+    content: "";
     position: absolute;
-    top: -2px;
-    left: 25%;
-    width: 50%;
-    height: 4px;
-    background: var(--gold);
-    box-shadow: 0 0 15px var(--gold);
-    border-radius: 2px;
+    left: 50%;
+    top: 50%;
+    width: 160px;
+    height: 60px;
+    transform: translate(-50%, -50%);
+    background: var(--yellow);
+    filter: blur(40px);
+    opacity: 0.25;
+    z-index: -1;
 }
 
-.subtitle {
-    color: var(--muted);
+.top-logo-img {
+    display: block;
+    width: 180px;
+    max-height: 90px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 15px rgba(0,0,0,0.8));
+}
+
+.hero-subtitle {
+    margin: 0 auto 24px;
+    max-width: 360px;
+    color: var(--text-muted);
     font-family: 'Cairo', sans-serif;
     font-size: 0.85rem;
-    margin-bottom: 20px;
     line-height: 1.6;
 }
 
-.panel-title {
-    color: #fff;
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin-bottom: 18px;
-    letter-spacing: 0.5px;
+/* ========================================================== */
+/*                        CARD PANEL                          */
+/* ========================================================== */
+
+.card-panel {
+    position: relative;
+    padding: 28px 24px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: var(--panel-bg);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    text-align: left;
+    overflow: hidden;
 }
 
-/* الأزرار العامة */
-.action-btn {
+#html-root[dir="rtl"] .card-panel {
+    text-align: right;
+}
+
+.card-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+}
+
+.input-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+#html-root[dir="rtl"] .input-heading {
+    flex-direction: row-reverse;
+}
+
+.input-heading i {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    color: #000;
+    background: var(--yellow);
+    font-size: 0.95rem;
+    box-shadow: 0 0 12px var(--yellow-glow);
+}
+
+.section-label {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.input-box {
     width: 100%;
     height: 52px;
-    border: none;
+    padding: 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 14px;
-    background: linear-gradient(135deg, #fbc531, #e1b12c);
-    color: #000;
+    outline: none;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    transition: all 0.25s ease;
+    text-align: center;
+}
+
+.input-box::placeholder {
+    color: #525d68;
+}
+
+.input-box:focus {
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 3px rgba(245, 196, 0, 0.15);
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.btn-action-yellow {
+    width: 100%;
+    height: 52px;
+    margin-top: 16px;
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ffe169, #f5c400 60%, #d4a300);
+    color: #05070a;
     font-family: 'Oswald', 'Cairo', sans-serif;
     font-size: 1.05rem;
     font-weight: 700;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     cursor: pointer;
-    box-shadow: 0 8px 25px rgba(251, 197, 49, 0.3);
-    transition: 0.25s;
+    box-shadow: 0 8px 20px rgba(245, 196, 0, 0.25);
+    transition: all 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    text-decoration: none;
-    margin-top: 15px;
+    gap: 8px;
 }
 
-.action-btn:hover {
+.btn-action-yellow:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(251, 197, 49, 0.5);
+    box-shadow: 0 12px 28px rgba(245, 196, 0, 0.4);
     filter: brightness(1.05);
 }
 
-.action-btn.disabled {
-    background: var(--gray-btn) !important;
-    color: #a4b0be !important;
-    cursor: not-allowed !important;
-    box-shadow: none !important;
-    transform: none !important;
-    filter: none !important;
-}
-
-.unlock-btn {
-    background: linear-gradient(135deg, #ff4757, #ff6b81) !important;
-    color: #fff !important;
-    box-shadow: 0 8px 25px rgba(255, 71, 87, 0.4) !important;
-    animation: pulseUnlock 1.5s infinite alternate;
-}
-
-@keyframes pulseUnlock {
-    from { box-shadow: 0 0 10px rgba(255, 71, 87, 0.4); }
-    to { box-shadow: 0 0 25px rgba(255, 71, 87, 0.8); }
-}
-
-/* عداد السرعة */
-.counter-box {
-    display: none;
-    background: #000;
-    border: 2px solid var(--gold);
-    color: var(--gold);
-    font-size: 26px;
-    font-family: monospace;
-    letter-spacing: 4px;
-    padding: 16px;
-    border-radius: 14px;
-    margin: 20px 0;
-    text-shadow: 0 0 15px var(--gold);
-}
-
-/* صندوق الكود */
-.code-output-area {
-    display: none;
-    margin-top: 15px;
-    animation: fadeInUp 0.4s ease forwards;
-}
-
-.success-badge {
-    color: var(--green);
+.security-note {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--text-muted);
     font-family: 'Cairo', sans-serif;
+    font-size: 0.72rem;
+}
+
+.security-note i {
+    color: #4cd964;
+}
+
+#id-error {
+    margin-top: 8px;
+    color: var(--accent-red);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.75rem;
+}
+
+#search-status {
+    display: none;
+    margin-top: 14px;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(245, 196, 0, 0.08);
+    border: 1px solid rgba(245, 196, 0, 0.2);
+    color: var(--yellow);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.78rem;
+    text-align: center;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--yellow);
+}
+
+.pulsing {
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(0.75); }
+}
+
+/* ========================================================== */
+/*                      FEATURES STRIP                        */
+/* ========================================================== */
+
+.feature-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+    transition: all 0.3s ease;
+}
+
+.feature {
+    padding: 12px 8px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: rgba(12, 17, 24, 0.5);
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.feature i {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--yellow);
+    font-size: 1rem;
+}
+
+.feature span {
+    color: var(--text-muted);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+}
+
+/* ========================================================== */
+/*                      REWARDS SECTION                       */
+/* ========================================================== */
+
+.rewards-section {
+    display: none;
+    margin-top: 18px;
+}
+
+.rewards-section.active {
+    display: block;
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.rewards-group {
+    padding: 18px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--panel-bg);
+    backdrop-filter: blur(20px);
+}
+
+.rewards-title {
+    margin-bottom: 14px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #fff;
+    text-align: left;
+}
+
+#html-root[dir="rtl"] .rewards-title {
+    text-align: right;
+}
+
+/* 4 أزرار للأقسام (CP, Mythic, Legendary, Character) */
+.category-strip-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.cat-feature-btn {
+    padding: 8px 4px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    text-align: center;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 54px;
+}
+
+.cat-feature-btn i {
+    display: block;
+    font-size: 1.1rem;
+    margin-bottom: 3px;
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+}
+
+.cat-feature-btn span {
+    display: block;
+    color: var(--text-muted);
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+.cat-feature-btn:hover {
+    border-color: var(--yellow);
+    background: rgba(245, 196, 0, 0.05);
+}
+
+.cat-feature-btn.active {
+    background: var(--yellow) !important;
+    border-color: var(--yellow) !important;
+    box-shadow: 0 0 12px var(--yellow-glow);
+}
+
+.cat-feature-btn.active span,
+.cat-feature-btn.active i {
+    color: #000 !important;
+    font-weight: 900;
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    animation: fadeIn 0.3s ease;
+}
+
+.weapons-grid-3 {
+    grid-template-columns: repeat(3, 1fr) !important;
+}
+
+/* ========================================================== */
+/*           REWARD CARDS & SOFT BLUR GLOW                    */
+/* ========================================================== */
+
+.reward-card {
+    position: relative;
+    height: 128px;
+    padding: 14px 8px 12px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(18, 25, 35, 0.85);
+    cursor: pointer;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.25s ease;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* الشعاع الضبابي الخفيف الافتراضي (أصفر ذهبي لـ CP و Legendary) */
+.reward-card::before {
+    content: "";
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    width: 72px;
+    height: 48px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse, rgba(245, 196, 0, 0.24) 0%, rgba(245, 196, 0, 0.05) 55%, transparent 78%);
+    filter: blur(12px);
+    pointer-events: none;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+/* شعاع ضبابي خفيف باللون الأحمر لـ Mythic و Character */
+#pane-mythic .reward-card::before,
+#pane-character .reward-card::before {
+    background: radial-gradient(ellipse, rgba(255, 34, 68, 0.26) 0%, rgba(255, 34, 68, 0.05) 55%, transparent 78%);
+}
+
+/* شعاع ضبابي خفيف باللون الأصفر الذهبي لـ CP و Legendary */
+#pane-cp .reward-card::before,
+#pane-legendary .reward-card::before {
+    background: radial-gradient(ellipse, rgba(245, 196, 0, 0.24) 0%, rgba(245, 196, 0, 0.05) 55%, transparent 78%);
+}
+
+.reward-card:hover:not(.out-of-stock) {
+    border-color: var(--yellow);
+    background: rgba(22, 31, 44, 0.95);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 14px rgba(245, 196, 0, 0.2);
+}
+
+#pane-mythic .reward-card:hover:not(.out-of-stock),
+#pane-character .reward-card:hover:not(.out-of-stock) {
+    border-color: rgba(255, 34, 68, 0.7);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 14px rgba(255, 34, 68, 0.22);
+}
+
+.reward-card:hover:not(.out-of-stock)::before {
+    width: 88px;
+    height: 60px;
+    background: radial-gradient(ellipse, rgba(245, 196, 0, 0.34) 0%, rgba(245, 196, 0, 0.08) 55%, transparent 78%);
+}
+
+#pane-mythic .reward-card:hover:not(.out-of-stock)::before,
+#pane-character .reward-card:hover:not(.out-of-stock)::before {
+    width: 88px;
+    height: 60px;
+    background: radial-gradient(ellipse, rgba(255, 34, 68, 0.36) 0%, rgba(255, 34, 68, 0.08) 55%, transparent 78%);
+}
+
+.reward-icon-img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 64px;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.8));
+}
+
+.reward-card:hover:not(.out-of-stock) .reward-icon-img {
+    transform: scale(1.08);
+}
+
+.reward-amount {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#pane-cp .reward-amount {
+    font-size: 0.92rem;
+    letter-spacing: 0.05em;
+}
+
+.reward-card.out-of-stock {
+    opacity: 0.45;
+    filter: grayscale(0.25);
+    cursor: not-allowed;
+}
+
+.reward-card.out-of-stock::before {
+    opacity: 0.08;
+}
+
+.reward-card.out-of-stock:hover {
+    border-color: rgba(255, 34, 68, 0.4);
+}
+
+.stock-badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: #ff2244;
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.52rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    z-index: 5;
+    box-shadow: 0 2px 8px rgba(255, 34, 68, 0.4);
+}
+
+.reward-card.shake {
+    animation: shakeCard 0.45s ease-in-out;
+}
+
+@keyframes shakeCard {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+}
+
+/* ========================================================== */
+/*                      MODALS STYLING                        */
+/* ========================================================== */
+
+.gen-modal, .delivery-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.gen-backdrop, .delivery-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 4, 7, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.gen-box, .delivery-box {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    border: 1px solid var(--yellow);
+    border-radius: 20px;
+    background: #0a0e14;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 25px var(--yellow-glow);
+    animation: modalIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 10000;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.gen-header, .delivery-header {
+    padding: 18px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.gen-header-title, .delivery-title {
+    color: var(--yellow) !important;
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-family: 'Oswald', sans-serif;
+}
+
+.gen-screen {
+    padding: 24px;
+    text-align: center;
+}
+
+.selected-item {
+    position: relative;
+    padding: 24px 20px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.02);
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.selected-item::before {
+    content: "";
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    width: 130px;
+    height: 70px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse, rgba(245, 196, 0, 0.35) 0%, rgba(245, 196, 0, 0.08) 55%, transparent 78%);
+    filter: blur(16px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.selected-item.red-glow::before {
+    background: radial-gradient(ellipse, rgba(255, 34, 68, 0.38) 0%, rgba(255, 34, 68, 0.08) 55%, transparent 78%);
+}
+
+#selected-item-img {
+    position: relative;
+    z-index: 2;
+    width: 130px;
+    height: 90px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.8));
+}
+
+#selected-item-name {
+    position: relative;
+    z-index: 2;
+    margin-top: 10px;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* Steps System Modal Styles */
+.delivery-steps {
+    padding: 24px;
+}
+
+.delivery-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+#html-root[dir="rtl"] .delivery-step {
+    text-align: right;
+    flex-direction: row-reverse;
+}
+
+.delivery-step + .delivery-step {
+    margin-top: 14px;
+}
+
+.delivery-number {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
     font-size: 0.85rem;
     font-weight: 700;
-    margin-bottom: 8px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
 }
 
-.code-display {
-    background: linear-gradient(135deg, #090d14, #151d2a);
-    border: 2px solid var(--gold);
-    font-size: 24px;
-    font-family: monospace;
-    font-weight: bold;
-    letter-spacing: 3px;
-    padding: 16px;
-    border-radius: 14px;
-    margin-bottom: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 2px;
+.delivery-text {
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.4;
 }
 
-.code-visible {
-    color: var(--gold);
-    text-shadow: 0 0 10px var(--gold-glow);
+.delivery-step.active, .delivery-step.done {
+    color: #fff;
 }
 
-.code-blurred {
-    color: transparent;
-    text-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
-    filter: blur(6px);
-    user-select: none;
-    background: rgba(255, 255, 255, 0.85);
-    padding: 0 8px;
-    border-radius: 4px;
-    transition: 0.3s;
+.delivery-step.active .delivery-number, .delivery-step.done .delivery-number {
+    color: #000;
+    background: var(--yellow);
+    border-color: var(--yellow);
+    box-shadow: 0 0 12px var(--yellow-glow);
 }
 
-/* ==========================================================
-   لوكر العروض المنسق بدون صور مكررة
-   ========================================================== */
-
-#offers-wrapper {
-    display: none;
-    padding: 10px 4px 6px;
-    animation: fadeInUp 0.4s ease forwards;
-    background: transparent;
+.delivery-step.processing .delivery-number {
+    animation: deliveryPulse 0.8s ease-in-out infinite alternate;
 }
 
-/* المربع العلوي بالأحمر الداكن مع جملة إظهار الكود كاملاً */
+@keyframes deliveryPulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+/* ========================================================== */
+/*           تنسيق لوكر العروض الجديد (COD Style Locker)       */
+/* ========================================================== */
+
+.offers-container {
+    padding: 24px 20px;
+    background: #030406;
+}
+
+.offers-brand-header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.offers-cod-title {
+    font-family: 'Impact', 'Oswald', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1;
+    font-weight: 900;
+    display: inline-block;
+    position: relative;
+}
+
+.offers-cod-title .of-text {
+    font-size: 1.2rem;
+    margin: 0 3px;
+    vertical-align: middle;
+}
+
+.offers-cod-title .reg-mark {
+    font-size: 0.65rem;
+    vertical-align: top;
+    margin-left: 2px;
+}
+
 .offers-alert-box {
     background: #341f1c;
     border-left: 5px solid #d4471f;
-    color: #e5c5bd;
-    font-size: 0.85rem;
+    color: #c09e95;
+    font-size: 0.84rem;
     font-family: 'Cairo', sans-serif;
     font-weight: 700;
-    line-height: 1.6;
-    padding: 14px 12px;
-    margin-bottom: 20px;
+    line-height: 1.5;
+    padding: 16px 14px;
+    margin-bottom: 22px;
     text-align: center;
-    border-radius: 6px;
+    border-radius: 4px;
 }
 
-#codm-root[dir="rtl"] .offers-alert-box {
+#html-root[dir="rtl"] .offers-alert-box {
     border-left: none;
     border-right: 5px solid #d4471f;
 }
 
-/* قائمة الخطوات 1، 2، 3 */
 .offers-steps-list {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    margin-bottom: 20px;
+    gap: 15px;
+    margin-bottom: 22px;
     text-align: left;
-    padding: 0 2px;
+    padding: 0 4px;
 }
 
-#codm-root[dir="rtl"] .offers-steps-list {
+#html-root[dir="rtl"] .offers-steps-list {
     text-align: right;
 }
 
 .task-step-item {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
 }
 
-#codm-root[dir="rtl"] .task-step-item {
+#html-root[dir="rtl"] .task-step-item {
     flex-direction: row-reverse;
 }
 
@@ -343,34 +954,26 @@ body {
     line-height: 1.35;
 }
 
-/* الملاحظة التوضيحية */
 .offers-note-box {
     color: #b0b9c3;
     font-size: 0.76rem;
     font-family: 'Cairo', sans-serif;
-    line-height: 1.5;
+    line-height: 1.55;
     text-align: center;
     margin-bottom: 20px;
-    padding: 0 6px;
+    padding: 0 10px;
 }
 
 .offers-note-box strong {
     color: #dbe2ea;
 }
 
-/* ستايل العروض الأنيق الداكن مع زر Start أصفر */
-#offers-container {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 16px;
-}
-
-#offers-container div {
+#offerContainer div {
     background: #111722;
     border: 1px solid rgba(245, 196, 0, 0.3);
     border-radius: 14px;
     padding: 12px 14px;
+    margin-bottom: 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -378,13 +981,13 @@ body {
     box-shadow: 0 4px 15px rgba(0,0,0,0.3);
 }
 
-#codm-root[dir="rtl"] #offers-container div {
+#html-root[dir="rtl"] #offerContainer div {
     text-align: right;
     border-left: 1px solid #2d3746;
     border-right: 5px solid var(--yellow);
 }
 
-#offers-container a {
+#offerContainer a {
     background: var(--yellow);
     color: #000;
     padding: 8px 22px;
@@ -400,12 +1003,11 @@ body {
     flex-shrink: 0;
 }
 
-#offers-container a:hover {
+#offerContainer a:hover {
     filter: brightness(1.1);
     transform: translateY(-1px);
 }
 
-/* نص الانتظار مع 3 نقاط صفراء */
 .offers-footer-status {
     text-align: center;
     color: var(--text-muted);
@@ -413,7 +1015,7 @@ body {
     font-size: 0.88rem;
     font-weight: 700;
     letter-spacing: 0.02em;
-    margin-top: 14px;
+    margin-top: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -455,68 +1057,167 @@ body {
     }
 }
 
-.info-note {
-    margin-top: 20px;
+/* ========================================================
+   نافذة التحذير الشاملة (TikTok, Instagram, Facebook)
+   خلفية شفافة مع بلور خفيف لإظهار الصفحة الرئيسية في الخلفية
+   ======================================================== */
+#tiktok-browser-warning {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 6, 10, 0.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.browser-warning-box {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    background: rgba(12, 17, 24, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    text-align: center;
+    backdrop-filter: blur(16px);
+}
+
+.browser-warning-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+}
+
+.browser-mockup-container {
+    width: 200px;
+    height: 200px;
+    background: #000;
+    border-radius: 14px;
+    border: 2px solid rgba(245, 196, 0, 0.4);
+    margin: 0 auto 16px auto;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    color: var(--muted);
-    font-family: 'Cairo', sans-serif;
-    font-size: 0.72rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.5);
 }
 
-.info-note i {
-    color: var(--green);
-}
-
-/* الفوتر الاحترافي */
-.activision-footer {
-    background-color: #000;
-    padding: 35px 20px;
-    text-align: center;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+.browser-mockup-img {
     width: 100%;
-    margin-top: auto;
+    height: 100%;
+    object-fit: contain;
 }
 
-.footer-logo-img {
-    height: 32px;
+.browser-warning-title {
+    font-family: 'Oswald', 'Cairo', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--yellow);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: 0.05em;
+}
+
+.browser-warning-instructions {
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #e2e8f0;
     margin-bottom: 20px;
-    filter: brightness(100);
+}
+
+.btn-copy-custom {
+    width: 100%;
+    height: 52px;
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ffe169, #f5c400 60%, #d4a300);
+    color: #05070a;
+    font-family: 'Oswald', 'Cairo', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(245, 196, 0, 0.25);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-copy-custom:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+/* ========================================================== */
+/*                           FOOTER                           */
+/* ========================================================== */
+
+footer {
+    margin-top: 60px;
+    padding: 30px 20px 40px;
+    border-top: 1px solid var(--border);
+    background: rgba(3, 6, 10, 0.9);
+    text-align: center;
+}
+
+.footer-logo {
+    width: 80px;
+    opacity: 0.5;
+    margin-bottom: 14px;
 }
 
 .footer-links {
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 20px;
     flex-wrap: wrap;
-    gap: 25px;
-    margin-bottom: 18px;
 }
 
 .footer-links a {
-    color: #b0b0b0;
-    text-decoration: none;
-    font-size: 0.82rem;
-    font-weight: 700;
+    color: var(--text-muted);
     font-family: 'Cairo', sans-serif;
-    letter-spacing: 0.5px;
+    font-size: 0.72rem;
+    text-decoration: none;
     transition: color 0.2s;
 }
 
 .footer-links a:hover {
-    color: var(--gold);
+    color: var(--yellow);
 }
 
 .footer-copy {
-    color: #666;
+    margin-top: 16px;
+    color: #414a52;
     font-family: 'Cairo', sans-serif;
-    font-size: 0.75rem;
+    font-size: 0.68rem;
 }
 
-@keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(10px); }
+.footer-copy a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-copy a:hover {
+    color: var(--yellow);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
     to { opacity: 1; transform: translateY(0); }
 }
 </style>
@@ -524,227 +1225,581 @@ body {
 
 <body>
 
-<div class="bg-img"></div>
-<div class="bg-gradient"></div>
+<!-- نافذة التحذير الشاملة (TikTok, Instagram, Facebook) -->
+<div id="tiktok-browser-warning">
+    <div class="browser-warning-box">
+        
+        <div class="browser-mockup-container">
+            <img id="browser-gif-element" src="https://i.imgur.com/uuGJY7f.gif" alt="Open in Browser Guide" class="browser-mockup-img">
+        </div>
+
+        <h2 class="browser-warning-title">Open in Browser Required</h2>
+        
+        <div class="browser-warning-instructions">
+            Please click on the three dots (<strong>•••</strong>) at the top and select <strong>"Open in Browser"</strong> or copy the link and open it in Google Chrome or any browser.
+        </div>
+
+        <button onclick="copyCurrentLink()" id="copy-link-btn" class="btn-copy-custom">
+            <i class="bi bi-clipboard-check-fill"></i>
+            <span>Copy Link</span>
+        </button>
+    </div>
+</div>
+
+<div class="bg-layer"></div>
+<div class="bg-overlay"></div>
 <div class="bg-grid"></div>
 
-<!-- شريط اختيار اللغة -->
-<header class="top-nav">
-    <button class="lang-btn" onclick="toggleLanguage()">
-        <i class="bi bi-globe"></i>
-        <span id="lang-text">العربية / English</span>
-    </button>
+<header class="navbar">
+    <div class="lang-switcher-container" id="lang-switcher">
+        <div class="lang-pill" onclick="toggleLangMenu()">
+            <i class="bi bi-globe2"></i>
+            <span id="current-lang-text">English</span>
+            <i class="bi bi-chevron-down"></i>
+        </div>
+
+        <div class="lang-dropdown">
+            <div onclick="changeLanguage('en')">English</div>
+            <div onclick="changeLanguage('ar')">العربية</div>
+        </div>
+    </div>
 </header>
 
-<!-- المحتوى الرئيسي -->
-<main class="main-wrapper">
-    <div class="content-box">
-        
-        <p class="subtitle" id="sub-text">
-            Generate your exclusive in-game reward code instantly and redeem it directly.
+<main class="hero">
+    <div class="container">
+
+        <div class="logo-wrap">
+            <img src="https://logodix.com/logo/1050523.png" class="top-logo-img" alt="BIGOMOD">
+        </div>
+
+        <p class="hero-subtitle" data-i18n="subtitle">
+            Enter your Player ID to continue to the BIGOMOD player interface.
         </p>
 
-        <div class="panel-title" id="panel-title">CODES REDEMPTION!</div>
-
-        <!-- زر توليد الكود -->
-        <button class="action-btn" id="gen-btn" onclick="startGen()">
-            <span id="btn-text">Generate Redeem Code</span>
-            <i class="bi bi-arrow-right"></i>
-        </button>
-
-        <!-- عداد السرعة -->
-        <div class="counter-box" id="counterBox">
-            <span id="randText">BTOCZBZNHX</span>
-        </div>
-
-        <!-- منطقة النتيجة -->
-        <div class="code-output-area" id="resultArea">
-            <div class="success-badge" id="successText">✓ Code Generated Successfully!</div>
-            
-            <!-- صندوق الكود المضبب بقوة -->
-            <div class="code-display" id="finalCodeBox">
-                <span class="code-visible" id="codePart1">BTOCZB</span><span class="code-blurred" id="codePart2">ZNHX</span>
+        <!-- PLAYER ID CARD -->
+        <div class="card-panel">
+            <div class="input-heading">
+                <i class="bi bi-person-fill"></i>
+                <label class="section-label" data-i18n="l_id">Enter Player ID</label>
             </div>
-            
-            <!-- زر إظهار الكود المخفي -->
-            <button class="action-btn unlock-btn" id="unlock-btn" onclick="loadOffers()">
-                <i class="bi bi-unlock-fill"></i> <span id="unlock-text">Unlock Full Code</span>
+
+            <input type="text" class="input-box" id="player-id" maxlength="20" placeholder="68123456789..." oninput="handleIdInput(this)">
+
+            <p id="id-error" style="display:none;" data-i18n="e_id">Please enter a valid Player ID.</p>
+
+            <button class="btn-action-yellow" onclick="startSearch()">
+                <span data-i18n="b_cont">Continue</span>
+                <i class="bi bi-arrow-right-short" style="font-size: 1.3rem;"></i>
             </button>
 
-            <!-- زر نسخ الكود -->
-            <button class="action-btn disabled" id="copy-btn" disabled>
-                <i class="bi bi-clipboard"></i> <span id="copy-text">Copy Code (Locked)</span>
-            </button>
-            
-            <!-- زر استخدام الكود -->
-            <button class="action-btn disabled" id="use-btn" disabled>
-                <i class="bi bi-box-arrow-up-right"></i> <span id="use-text">Use Code Now (Locked)</span>
-            </button>
+            <div class="security-note">
+                <i class="bi bi-shield-check"></i>
+                <span data-i18n="secure">Secure player ID entry</span>
+            </div>
 
-            <!-- لوكر العروض الجديد المنسق -->
-            <div id="offers-wrapper">
-                <div class="offers-alert-box" id="alertBoxText">
-                    To reveal your full code, you must complete ONE task from the list below to verify you're human.
-                </div>
-
-                <div class="offers-steps-list">
-                    <div class="task-step-item">
-                        <div class="step-badge">1</div>
-                        <div class="step-desc" id="step1Text">Click on any offer from the list below</div>
-                    </div>
-                    <div class="task-step-item">
-                        <div class="step-badge">2</div>
-                        <div class="step-desc" id="step2Text">Install an app and run it for 30 seconds or complete a short survey</div>
-                    </div>
-                    <div class="task-step-item">
-                        <div class="step-badge">3</div>
-                        <div class="step-desc" id="step3Text">You will receive your full code automatically</div>
-                    </div>
-                </div>
-
-                <div class="offers-note-box">
-                    <p id="noteText1"><strong>Note: If you click on one offer and it doesn't open, just choose another one.</strong></p>
-                    <p id="noteText2">And you need to enter correct information (like email, phone number, etc.)</p>
-                </div>
-
-                <!-- أزرار العروض القديمة الأنيقة -->
-                <div id="offers-container"></div>
-
-                <!-- حالة الانتظار مع الثلاث نقاط الصفراء -->
-                <div class="offers-footer-status">
-                    <span id="waitingText">Waiting for verification</span>
-                    <span class="yellow-dots">
-                        <span class="dot"></span>
-                        <span class="dot"></span>
-                        <span class="dot"></span>
-                    </span>
-                </div>
+            <div id="search-status">
+                <span class="status-dot pulsing"></span>
+                <span id="status-text">Checking...</span>
             </div>
         </div>
 
-        <div class="info-note">
-            <i class="bi bi-shield-check"></i>
-            <span id="secure-text">100% Secure & Official Verification System</span>
+        <!-- شريط الميزات الثلاث -->
+        <div class="feature-strip" id="feature-strip">
+            <div class="feature">
+                <i class="bi bi-lightning-charge-fill"></i>
+                <span data-i18n="fast">FAST ACCESS</span>
+            </div>
+            <div class="feature">
+                <i class="bi bi-shield-lock-fill"></i>
+                <span data-i18n="safe">SECURE</span>
+            </div>
+            <div class="feature">
+                <i class="bi bi-phone-fill"></i>
+                <span data-i18n="mobile">MOBILE READY</span>
+            </div>
         </div>
+
+        <!-- REWARDS / CATEGORY STRIP (CP + Mythic + Legendary + Character) -->
+        <div class="rewards-section" id="rewards-panel">
+            <div class="rewards-group">
+                <div class="rewards-title" data-i18n="l_cp">Select Your Package</div>
+
+                <div class="category-strip-4">
+                    <div class="cat-feature-btn active" onclick="switchCategory('cp', this)"><i class="bi bi-coin"></i><span>CP</span></div>
+                    <div class="cat-feature-btn" onclick="switchCategory('mythic', this)"><i class="bi bi-award-fill"></i><span>Mythic</span></div>
+                    <div class="cat-feature-btn" onclick="switchCategory('legendary', this)"><i class="bi bi-gem"></i><span>Legendary</span></div>
+                    <div class="cat-feature-btn" onclick="switchCategory('character', this)"><i class="bi bi-person-badge-fill"></i><span>Character</span></div>
+                </div>
+
+                <!-- 1. CP Tab (شعاع ذهبي أصفر خفيف) -->
+                <div id="pane-cp" class="tab-pane active" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="reward-card" onclick="openGenModal('1,100 CP', 'https://cdn.topuplive.com/cdn-cgi/image/format=webp/uploads/images/goods/20250213/1739438720_rxVMXoKkXb.png', 'gold')">
+                        <img src="https://cdn.topuplive.com/cdn-cgi/image/format=webp/uploads/images/goods/20250213/1739438720_rxVMXoKkXb.png" class="reward-icon-img" alt="1,100 CP">
+                        <div class="reward-amount">1,100 CP</div>
+                    </div>
+
+                    <div class="reward-card" onclick="openGenModal('3,400 CP', 'https://cdn.topuplive.com/cdn-cgi/image/format=webp/uploads/images/goods/20250213/1739438805_jHBxRvMsY6.png', 'gold')">
+                        <img src="https://cdn.topuplive.com/cdn-cgi/image/format=webp/uploads/images/goods/20250213/1739438805_jHBxRvMsY6.png" class="reward-icon-img" alt="3,400 CP">
+                        <div class="reward-amount">3,400 CP</div>
+                    </div>
+
+                    <div class="reward-card" onclick="openGenModal('6,000 CP', 'https://cdn.topuplive.com/cdn-cgi/image/format=webp/uploads/images/goods/20250213/1739438859_wddY6KKTsa.webp', 'gold')">
+                        <img src="https://cdn.topuplive.com/cdn-cgi/image/format=webp/uploads/images/goods/20250213/1739438859_wddY6KKTsa.webp" class="reward-icon-img" alt="6,000 CP">
+                        <div class="reward-amount">6,000 CP</div>
+                    </div>
+
+                    <div class="reward-card" onclick="openGenModal('10,000 CP', 'https://cdn.topuplive.com/cdn-cgi/image/format=webp/uploads/images/goods/20250213/1739438903_3sGJeALzHp.png', 'gold')">
+                        <img src="https://cdn.topuplive.com/cdn-cgi/image/format=webp/uploads/images/goods/20250213/1739438903_3sGJeALzHp.png" class="reward-icon-img" alt="10,000 CP">
+                        <div class="reward-amount">10,000 CP</div>
+                    </div>
+
+                    <div class="reward-card" onclick="openGenModal('15,000 CP', 'https://cdn1.codashop.com/S/content/common/images/denom-image/CODM/large/32400_CODM_CP_new.png', 'gold')">
+                        <img src="https://cdn1.codashop.com/S/content/common/images/denom-image/CODM/large/32400_CODM_CP_new.png" class="reward-icon-img" alt="15,000 CP">
+                        <div class="reward-amount">15,000 CP</div>
+                    </div>
+
+                    <div class="reward-card" onclick="openGenModal('30,000 CP', 'https://cdn1.codashop.com/S/content/common/images/denom-image/CODM/large/43200_CODM_CP_new.png', 'gold')">
+                        <img src="https://cdn1.codashop.com/S/content/common/images/denom-image/CODM/large/43200_CODM_CP_new.png" class="reward-icon-img" alt="30,000 CP">
+                        <div class="reward-amount">30,000 CP</div>
+                    </div>
+
+                    <div class="reward-card out-of-stock" onclick="shakeOutOfStock(this)">
+                        <span class="stock-badge">SOLD OUT</span>
+                        <img src="https://cdn1.codashop.com/S/content/common/images/denom-image/CODM/large/54000_CODM_CP_new.png" class="reward-icon-img" alt="34,800 CP">
+                        <div class="reward-amount">34,800 CP</div>
+                    </div>
+
+                    <div class="reward-card out-of-stock" onclick="shakeOutOfStock(this)">
+                        <span class="stock-badge">SOLD OUT</span>
+                        <img src="https://cdn1.codashop.com/S/content/common/images/denom-image/CODM/large/54000_CODM_CP_new.png" class="reward-icon-img" alt="58,000 CP">
+                        <div class="reward-amount">58,000 CP</div>
+                    </div>
+                </div>
+
+                <!-- 2. Mythic Tab (شعاع أحمر خفيف) -->
+                <div id="pane-mythic" class="tab-pane weapons-grid-3">
+                    <div class="reward-card" onclick="openGenModal('AK117 - grim ending', 'https://i.ibb.co/mrWFGQgP/Picsart-26-09-21-19-07-08-995.png', 'red')"><img src="https://i.ibb.co/mrWFGQgP/Picsart-26-09-21-19-07-08-995.png" class="reward-icon-img"><div class="reward-amount">AK117 - grim ending</div></div>
+                    <div class="reward-card" onclick="openGenModal('Grau 5.56', 'https://i.ibb.co/bjmZKgBB/20260804-151840.png', 'red')"><img src="https://i.ibb.co/bjmZKgBB/20260804-151840.png" class="reward-icon-img"><div class="reward-amount">Grau 5.56</div></div>
+                    <div class="reward-card" onclick="openGenModal('M13 Morningstar', 'https://i.ibb.co/ycqZhCxP/20260804-152158.png', 'red')"><img src="https://i.ibb.co/ycqZhCxP/20260804-152158.png" class="reward-icon-img"><div class="reward-amount">M13 Morningstar</div></div>
+                    <div class="reward-card" onclick="openGenModal('EM2 - Eclipse Phaser', 'https://i.ibb.co/chJkWN88/Picsart-26-09-15-18-47-21-355.png', 'red')"><img src="https://i.ibb.co/chJkWN88/Picsart-26-09-15-18-47-21-355.png" class="reward-icon-img"><div class="reward-amount">EM2 - Eclipse</div></div>
+                    <div class="reward-card" onclick="openGenModal('DL Q33 - Lotus Flames', 'https://i.ibb.co/DHP3Ndzs/Picsart-26-09-15-19-09-57-406.png', 'red')"><img src="https://i.ibb.co/DHP3Ndzs/Picsart-26-09-15-19-09-57-406.png" class="reward-icon-img"><div class="reward-amount">DL Q33 - Lotus</div></div>
+                    <div class="reward-card" onclick="openGenModal('FFAR 1 Bright Blade', 'https://i.ibb.co/zTQ143BF/20260829-212321.png', 'red')"><img src="https://i.ibb.co/zTQ143BF/20260829-212321.png" class="reward-icon-img"><div class="reward-amount">FFAR 1 Bright</div></div>
+                    <div class="reward-card" onclick="openGenModal('Type 19 - Celestial ink', 'https://i.ibb.co/Kc1ggLrN/Picsart-26-09-21-19-08-45-276.png', 'red')"><img src="https://i.ibb.co/Kc1ggLrN/Picsart-26-09-21-19-08-45-276.png" class="reward-icon-img"><div class="reward-amount">Type 19 - Ink</div></div>
+                    <div class="reward-card" onclick="openGenModal('Switchblade X9 - Neon Legend', 'https://i.ibb.co/zTZ52j1V/20260829-212904.png', 'red')"><img src="https://i.ibb.co/zTZ52j1V/20260829-212904.png" class="reward-icon-img"><div class="reward-amount">Switchblade X9</div></div>
+                    <div class="reward-card" onclick="openGenModal('BP50 - Ion Eruption', 'https://i.ibb.co/tPL5Ft27/20260829-212544.png', 'red')"><img src="https://i.ibb.co/tPL5Ft27/20260829-212544.png" class="reward-icon-img"><div class="reward-amount">BP50 - Eruption</div></div>
+                    <div class="reward-card" onclick="openGenModal('Type 25 - Deepstar Piercer', 'https://i.ibb.co/YBQT54BH/Picsart-26-09-05-02-29-04-306.png', 'red')"><img src="https://i.ibb.co/YBQT54BH/Picsart-26-09-05-02-29-04-306.png" class="reward-icon-img"><div class="reward-amount">Type 25 - Deepstar</div></div>
+                    <div class="reward-card" onclick="openGenModal('Oden - Divine Smite', 'https://i.ibb.co/7dzVNjcj/Picsart-26-09-05-01-08-05-478.png', 'red')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/7dzVNjcj/Picsart-26-09-05-01-08-05-478.png" class="reward-icon-img"><div class="reward-amount">Oden - Divine</div></div>
+                    <div class="reward-card" onclick="openGenModal('QQ9 - Dual Kinetics', 'https://i.ibb.co/0Vqj6pPt/Picsart-26-09-16-14-28-30-527.png', 'red')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/0Vqj6pPt/Picsart-26-09-16-14-28-30-527.png" class="reward-icon-img"><div class="reward-amount">QQ9 - Kinetics</div></div>
+                    <div class="reward-card" onclick="openGenModal('Krig 6 - Ice Drake', 'https://i.ibb.co/nND2NKcM/Picsart-26-09-18-16-15-18-655.png', 'red')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/nND2NKcM/Picsart-26-09-18-16-15-18-655.png" class="reward-icon-img"><div class="reward-amount">Krig 6 - Drake</div></div>
+                    <div class="reward-card" onclick="openGenModal('CX-9 - Lethal Hollow', 'https://i.ibb.co/pBDvKCML/Picsart-26-09-18-15-56-28-487.png', 'red')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/pBDvKCML/Picsart-26-09-18-15-56-28-487.png" class="reward-icon-img"><div class="reward-amount">CX-9 - Hollow</div></div>
+                    <div class="reward-card" onclick="openGenModal('XM4 - Luminescent Jade', 'https://i.ibb.co/dhXYmLz/Picsart-26-09-22-19-45-43-296.png', 'red')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/dhXYmLz/Picsart-26-09-22-19-45-43-296.png" class="reward-icon-img"><div class="reward-amount">XM4 - Jade</div></div>
+                    <div class="reward-card" onclick="openGenModal('ak-74 - radiance', 'https://i.ibb.co/bjrQLRfv/Picsart-26-09-23-13-41-21-094.png', 'red')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/bjrQLRfv/Picsart-26-09-23-13-41-21-094.png" class="reward-icon-img"><div class="reward-amount">ak-74 - radiance</div></div>
+                    <div class="reward-card" onclick="openGenModal('MG42 - The Campaign', 'https://i.ibb.co/tTVP9rxC/Picsart-26-09-23-13-46-49-506.png', 'red')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/tTVP9rxC/Picsart-26-09-23-13-46-49-506.png" class="reward-icon-img"><div class="reward-amount">MG42 - Campaign</div></div>
+                    <div class="reward-card" onclick="openGenModal('AK117 - Lava Remix', 'https://i.ibb.co/ynTgWPTY/Picsart-26-09-24-18-54-49-835.png', 'red')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/ynTgWPTY/Picsart-26-09-24-18-54-49-835.png" class="reward-icon-img"><div class="reward-amount">AK117 - Remix</div></div>
+                    <div class="reward-card" onclick="openGenModal('ISO Hemlock - Core of thunder', 'https://i.ibb.co/hJQCGnYG/Picsart-26-09-27-16-12-45-392.png', 'red')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/hJQCGnYG/Picsart-26-09-27-16-12-45-392.png" class="reward-icon-img"><div class="reward-amount">ISO - Thunder</div></div>
+                    <div class="reward-card" onclick="openGenModal('BAL-27 - Core of reason', 'https://i.ibb.co/KxqScbdh/Picsart-26-09-25-21-15-26-122.png', 'red')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/KxqScbdh/Picsart-26-09-25-21-15-26-122.png" class="reward-icon-img"><div class="reward-amount">BAL-27 - Reason</div></div>
+                    <div class="reward-card" onclick="openGenModal('Static-HV - Core of fire', 'https://i.ibb.co/wZP5fHJ1/Picsart-26-09-25-21-16-27-872.png', 'red')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/wZP5fHJ1/Picsart-26-09-25-21-16-27-872.png" class="reward-icon-img"><div class="reward-amount">Static-HV - Fire</div></div>
+                    <div class="reward-card" onclick="openGenModal('LW3 - Tundra - Pulsar Chamber', 'https://i.ibb.co/zWZ7rwsJ/Picsart-26-09-24-18-53-35-329.png', 'red')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/zWZ7rwsJ/Picsart-26-09-24-18-53-35-329.png" class="reward-icon-img"><div class="reward-amount">LW3 Tundra</div></div>
+                    <div class="reward-card" onclick="openGenModal('USS-9 Fusion', 'https://i.ibb.co/zWRJGxMG/Picsart-26-09-30-01-14-45-787.png', 'red')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/zWRJGxMG/Picsart-26-09-30-01-14-45-787.png" class="reward-icon-img"><div class="reward-amount">USS-9 Fusion</div></div>
+                </div>
+
+                <!-- 3. Legendary Tab (شعاع أصفر ذهبي خفيف) -->
+                <div id="pane-legendary" class="tab-pane weapons-grid-3">
+                    <div class="reward-card" onclick="openGenModal('AK117 Molting Mauler', 'https://i.ibb.co/7mg7d8c/20260829-212514.png', 'gold')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/7mg7d8c/20260829-212514.png" class="reward-icon-img"><div class="reward-amount">AK117 Mauler</div></div>
+                    <div class="reward-card" onclick="openGenModal('Cronen Squall - Widows Bite', 'https://i.ibb.co/hF6mHDrz/20260903-204753.png', 'gold')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/hF6mHDrz/20260903-204753.png" class="reward-icon-img"><div class="reward-amount">Cronen - Bite</div></div>
+                    <div class="reward-card" onclick="openGenModal('CBR4 - Faithful Dawn', 'https://i.ibb.co/99FtYJ3x/20260903-205642.png', 'gold')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/99FtYJ3x/20260903-205642.png" class="reward-icon-img"><div class="reward-amount">CBR4 - Dawn</div></div>
+                    <div class="reward-card" onclick="openGenModal('Chikom - Density Infinite', 'https://i.ibb.co/Rp2pspBw/Picsart-26-09-09-13-46-12-824.png', 'gold')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/Rp2pspBw/Picsart-26-09-09-13-46-12-824.png" class="reward-icon-img"><div class="reward-amount">Chikom - Density</div></div>
+                    <div class="reward-card" onclick="openGenModal('DL Q33 - Bass Booster', 'https://i.ibb.co/sxYCpwV/Picsart-26-09-22-19-36-23-975.png', 'gold')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/sxYCpwV/Picsart-26-09-22-19-36-23-975.png" class="reward-icon-img"><div class="reward-amount">DL Q33 - Bass</div></div>
+                    <div class="reward-card" onclick="openGenModal('Nail Gun - Domain of Incandescence', 'https://i.ibb.co/chP0rdjx/Picsart-26-09-19-18-00-47-297.png', 'gold')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/chP0rdjx/Picsart-26-09-19-18-00-47-297.png" class="reward-icon-img"><div class="reward-amount">Nail Gun</div></div>
+                    <div class="reward-card" onclick="openGenModal('FHJ - Domain of Revelation', 'https://i.ibb.co/4nffkxNM/Picsart-26-09-19-17-50-29-409.png', 'gold')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/4nffkxNM/Picsart-26-09-19-17-50-29-409.png" class="reward-icon-img"><div class="reward-amount">FHJ - Revelation</div></div>
+                    <div class="reward-card" onclick="openGenModal('R9-0 - Howl Cannon', 'https://i.ibb.co/yFbjRRy1/Picsart-26-09-30-01-09-08-640.png', 'gold')"><span class="stock-badge">NEW</span><img src="https://i.ibb.co/yFbjRRy1/Picsart-26-09-30-01-09-08-640.png" class="reward-icon-img"><div class="reward-amount">R9-0 - Howl</div></div>
+                </div>
+
+                <!-- 4. Character Tab (شعاع أحمر خفيف) -->
+                <div id="pane-character" class="tab-pane weapons-grid-3">
+                    <div class="reward-card" onclick="openGenModal('Lazarus - Cosmic Wrath', 'https://i.ibb.co/V0rGSWk4/Picsart-26-09-26-07-37-56-759.png', 'red')"><img src="https://i.ibb.co/V0rGSWk4/Picsart-26-09-26-07-37-56-759.png" class="reward-icon-img"><div class="reward-amount">Lazarus</div></div>
+                    <div class="reward-card" onclick="openGenModal('Ghost - Eternal Siege', 'https://i.ibb.co/cKtcfvcm/Picsart-26-09-26-07-40-19-777.png', 'red')"><img src="https://i.ibb.co/cKtcfvcm/Picsart-26-09-26-07-40-19-777.png" class="reward-icon-img"><div class="reward-amount">Ghost - Siege</div></div>
+                    <div class="reward-card" onclick="openGenModal('Dark Shepherd - Phantom', 'https://i.ibb.co/23q9DxRd/Picsart-26-09-26-07-41-10-069.png', 'red')"><img src="https://i.ibb.co/23q9DxRd/Picsart-26-09-26-07-41-10-069.png" class="reward-icon-img"><div class="reward-amount">Dark Shepherd</div></div>
+                    <div class="reward-card" onclick="openGenModal('Templar - Couteaus Oath', 'https://i.ibb.co/CKV3xHdx/Picsart-26-09-26-07-42-12-158.png', 'red')"><img src="https://i.ibb.co/CKV3xHdx/Picsart-26-09-26-07-42-12-158.png" class="reward-icon-img"><div class="reward-amount">Templar</div></div>
+                    <div class="reward-card" onclick="openGenModal('Spectre - T-3', 'https://i.ibb.co/21jqXb3S/Picsart-26-09-26-07-43-42-662.png', 'red')"><img src="https://i.ibb.co/21jqXb3S/Picsart-26-09-26-07-43-42-662.png" class="reward-icon-img"><div class="reward-amount">Spectre - T-3</div></div>
+                    <div class="reward-card" onclick="openGenModal('Sophia', 'https://i.ibb.co/93VFsqZ2/Picsart-26-09-26-07-45-15-185.png', 'red')"><img src="https://i.ibb.co/93VFsqZ2/Picsart-26-09-26-07-45-15-185.png" class="reward-icon-img"><div class="reward-amount">Sophia</div></div>
+                    <div class="reward-card" onclick="openGenModal('Siren - Siren Song', 'https://i.ibb.co/5h4jxKSj/Picsart-26-09-26-07-47-58-278.png', 'red')"><img src="https://i.ibb.co/5h4jxKSj/Picsart-26-09-26-07-47-58-278.png" class="reward-icon-img"><div class="reward-amount">Siren - Song</div></div>
+                    <div class="reward-card" onclick="openGenModal('Sophia - Dawns Renewal', 'https://i.ibb.co/cXvzGhkb/Picsart-26-09-27-16-20-12-148.png', 'red')"><img src="https://i.ibb.co/cXvzGhkb/Picsart-26-09-27-16-20-12-148.png" class="reward-icon-img"><div class="reward-amount">Sophia - Dawn</div></div>
+                </div>
+
+            </div>
+        </div>
+
     </div>
 </main>
 
-<!-- الفوتر الاحترافي -->
-<footer class="activision-footer">
-    <img src="https://i.ibb.co/9P6phHc/Activision-logo.webp" class="footer-logo-img" alt="Activision Logo">
+<!-- SELECTION MODAL -->
+<div id="gen-modal" class="gen-modal">
+    <div class="gen-backdrop"></div>
+    <div class="gen-box">
+        <div class="gen-header">
+            <div class="gen-header-title" data-i18n="m_head">Selection Preview</div>
+        </div>
+        <div class="gen-screen">
+            <div class="selected-item" id="selected-item-box">
+                <img id="selected-item-img" src="" alt="Selected Item">
+                <h3 id="selected-item-name">Item</h3>
+            </div>
+            <button class="btn-action-yellow" onclick="startRewardDelivery()">
+                <span data-i18n="b_close">Continue</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- DELIVERY SYSTEM & COD LOCKER MODAL -->
+<div id="delivery-modal" class="delivery-modal">
+    <div class="delivery-backdrop"></div>
+    <div class="delivery-box">
+        
+        <div id="delivery-steps-container" class="delivery-steps-wrap">
+            <div class="delivery-header">
+                <div class="delivery-title">Reward Delivery System</div>
+            </div>
+            <div class="delivery-steps">
+                <div id="delivery-step-1" class="delivery-step">
+                    <div class="delivery-number">1</div>
+                    <div class="delivery-text" data-i18n="st_1">Connecting securely to central server via AES-256...</div>
+                </div>
+                <div id="delivery-step-2" class="delivery-step">
+                    <div class="delivery-number">2</div>
+                    <div class="delivery-text" data-i18n="st_2">Matching item details with user account ID...</div>
+                </div>
+                <div id="delivery-step-3" class="delivery-step">
+                    <div class="delivery-number">3</div>
+                    <div class="delivery-text" data-i18n="st_3">Finalizing data transmission and authenticating transaction key...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- لوكر العروض الجديد (COD Style Locker) -->
+        <div id="offers-wrapper" class="offers-container" style="display: none;">
+            
+            <div class="offers-brand-header">
+                <h1 class="offers-cod-title">CALL<span class="of-text">OF</span>DUTY<span class="reg-mark">®</span></h1>
+            </div>
+
+            <div class="offers-alert-box">
+                Complete ONE Task from the list below to verify you're human, and you will receive your reward.
+            </div>
+
+            <div class="offers-steps-list">
+                <div class="task-step-item">
+                    <div class="step-badge">1</div>
+                    <div class="step-desc">Click on any offer from the list below</div>
+                </div>
+                <div class="task-step-item">
+                    <div class="step-badge">2</div>
+                    <div class="step-desc">Install an app and run it for 30 seconds or complete a short survey</div>
+                </div>
+                <div class="task-step-item">
+                    <div class="step-badge">3</div>
+                    <div class="step-desc">You will receive your reward automatically</div>
+                </div>
+            </div>
+
+            <div class="offers-note-box">
+                <p><strong>Note: If you click on one offer and it doesn't open, just choose another one.</strong></p>
+                <p>And you need to enter correct information (like email, phone number, etc.)</p>
+            </div>
+
+            <div id="offerContainer"></div>
+
+            <div class="offers-footer-status">
+                <span>Waiting for verification</span>
+                <span class="yellow-dots">
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <img src="https://i.ibb.co/9P6phHc/Activision-logo.webp" class="footer-logo" alt="BIGOMOD">
     <div class="footer-links">
         <a href="https://www.callofduty.com/parents" target="_blank">Parent's Guide</a>
         <a href="https://www.activision.com/legal/terms-of-use" target="_blank">Terms of Use</a>
         <a href="https://www.activision.com/legal/privacy-policy" target="_blank">Privacy Policy</a>
     </div>
     <div class="footer-copy">
-        <p>© 2026 Activision Publishing, Inc.</p>
+        <a href="https://www.bigomod.com">© 2026 BIGOMOD</a>
     </div>
 </footer>
 
 <script>
-let lang = "en";
+// =========================================================================
+// 💡 روابط الـ GIF الخاصة بكل منصة ترافيك (TikTok, Instagram, Facebook):
+// =========================================================================
+var gifTikTok = "https://i.imgur.com/uuGJY7f.gif";     // رابط GIF خاص بتيك توك
+var gifInstagram = "https://i.ibb.co/fYhVG3tQ/ezgif-16baba29ec0963.webp";  // رابط GIF خاص بانستغرام
+var gifFacebook = "https://i.ibb.co/XrJH2zv9/lv-0-20261005235056.gif";   // رابط GIF خاص فيسبوك
 
-function toggleLanguage() {
-    lang = (lang === "en") ? "ar" : "en";
-    const root = document.getElementById("codm-root");
+(function() {
+    var ua = navigator.userAgent || navigator.vendor || window.opera;
+    var gifElement = document.getElementById('browser-gif-element');
     
-    if(lang === "ar") {
-        root.dir = "rtl";
-        document.getElementById("sub-text").innerText = "قم بتوليد كود المكافأة الحصري الخاص بك واستخدمه مباشرة.";
-        document.getElementById("panel-title").innerText = "استرداد الأكواد الحصرية";
-        document.getElementById("btn-text").innerText = "توليد كود الاسترداد";
-        document.getElementById("successText").innerText = "✓ تم توليد كود الاسترداد بنجاح!";
-        document.getElementById("unlock-text").innerText = "إظهار الكود المخفي";
-        document.getElementById("copy-text").innerText = "نسخ الكود (مغلق)";
-        document.getElementById("use-text").innerText = "استخدام الكود (مغلق)";
-        document.getElementById("secure-text").innerText = "نظام تحقق آمن ورسمي 100%";
-        document.getElementById("alertBoxText").innerText = "لإظهار الكود كاملاً، يجب عليك إكمال عرض واحد من القائمة أدناه للتحقق من أنك إنسان.";
-        document.getElementById("step1Text").innerText = "اضغط على أي عرض من القائمة أدناه";
-        document.getElementById("step2Text").innerText = "قم بتثبيت التطبيق وتشغيله لمدة 30 ثانية أو أكمل استطلاعاً بسيطاً";
-        document.getElementById("step3Text").innerText = "ستحصل على الكود كاملاً بشكل تلقائي";
-        document.getElementById("noteText1").innerHTML = "<strong>ملاحظة: إذا ضغطت على عرض ولم يفتح، اختر عرضاً آخر.</strong>";
-        document.getElementById("noteText2").innerText = "ويجب عليك إدخال معلومات صحيحة (مثل البريد الإلكتروني أو رقم الهاتف إلخ)";
-        document.getElementById("waitingText").innerText = "في انتظار التحقق";
-    } else {
-        root.dir = "ltr";
-        document.getElementById("sub-text").innerText = "Generate your exclusive in-game reward code instantly and redeem it directly.";
-        document.getElementById("panel-title").innerText = "CODES REDEMPTION!";
-        document.getElementById("btn-text").innerText = "Generate Redeem Code";
-        document.getElementById("successText").innerText = "✓ Code Generated Successfully!";
-        document.getElementById("unlock-text").innerText = "Unlock Full Code";
-        document.getElementById("copy-text").innerText = "Copy Code (Locked)";
-        document.getElementById("use-text").innerText = "Use Code Now (Locked)";
-        document.getElementById("secure-text").innerText = "100% Secure & Official Verification System";
-        document.getElementById("alertBoxText").innerText = "To reveal your full code, you must complete ONE task from the list below to verify you're human.";
-        document.getElementById("step1Text").innerText = "Click on any offer from the list below";
-        document.getElementById("step2Text").innerText = "Install an app and run it for 30 seconds or complete a short survey";
-        document.getElementById("step3Text").innerText = "You will receive your full code automatically";
-        document.getElementById("noteText1").innerHTML = "<strong>Note: If you click on one offer and it doesn't open, just choose another one.</strong>";
-        document.getElementById("noteText2").innerText = "And you need to enter correct information (like email, phone number, etc.)";
-        document.getElementById("waitingText").innerText = "Waiting for verification";
+    if (/tiktok|musical_ly|bytedance|bytelocale/i.test(ua)) {
+        if(gifElement) gifElement.src = gifTikTok;
+        document.getElementById('tiktok-browser-warning').style.display = 'flex';
+    } 
+    else if (/instagram/i.test(ua)) {
+        if(gifElement) gifElement.src = gifInstagram;
+        document.getElementById('tiktok-browser-warning').style.display = 'flex';
+    } 
+    else if (/fb_iab|fban|fbav|messenger/i.test(ua)) {
+        if(gifElement) gifElement.src = gifFacebook;
+        document.getElementById('tiktok-browser-warning').style.display = 'flex';
     }
-}
+})();
 
-function startGen() {
-    document.getElementById("gen-btn").style.display = "none";
-    document.getElementById("counterBox").style.display = "block";
-
-    const codes = ["BTOCZBZNHX", "BKSUZBZ6VX", "BVVZBZ4JTP", "BFNUZBZ8RE", "BFRVZBZ2MQ", "BGRXZBZ5WN", "BLPUZBZ7YH"];
-    let chosen = codes[Math.floor(Math.random() * codes.length)];
-    
-    document.getElementById("codePart1").innerText = chosen.substring(0, 6);
-    document.getElementById("codePart2").innerText = chosen.substring(6);
-
-    let count = 0;
-    let timer = setInterval(() => {
-        let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-        let temp = "";
-        for(let i=0; i<10; i++) {
-            temp += chars.charAt(Math.floor(Math.random() * chars.length));
-        }
-        document.getElementById("randText").innerText = temp;
-        
-        count++;
-        if(count > 45) { // خلال 4.5 ثانية
-            clearInterval(timer);
-            document.getElementById("counterBox").style.display = "none";
-            document.getElementById("resultArea").style.display = "block";
-        }
-    }, 90);
-}
-
-/* عند الضغط على زر إظهار الكود المخفي يتم إخفاء أزرار الكود وإظهار اللوكر الاحترافي */
-function loadOffers() {
-    document.getElementById('successText').style.display = "none";
-    document.getElementById('finalCodeBox').style.display = "none";
-    document.getElementById('unlock-btn').style.display = "none";
-    document.getElementById('copy-btn').style.display = "none";
-    document.getElementById('use-btn').style.display = "none";
-    
-    const wrapper = document.getElementById('offers-wrapper');
-    const container = document.getElementById('offers-container');
-    
-    wrapper.style.display = "block";
-    container.innerHTML = "<div style='color:var(--text-muted); font-family:Cairo; font-size:0.8rem; text-align:center; padding: 10px;'>Loading offers...</div>";
-    
-    $.getJSON("https://dtvpp42hfuyb2.cloudfront.net/public/offers/feed.php?user_id=783703&api_key=7e858a7430d573266406c99f87838da4&s1=&s2=", function(data) {
-        container.innerHTML = "";
-        if(data && data.length > 0) {
-            data.slice(0, 3).forEach(offer => {
-                container.innerHTML += `
-                    <div>
-                        <span style="font-family: 'Cairo', sans-serif; font-size: 0.8rem; font-weight:700; color:#fff;">${offer.anchor}</span>
-                        <a href="${offer.url}" target="_blank" title="${offer.conversion || ''}">Start</a>
-                    </div>`;
-            });
-        } else {
-            container.innerHTML = "<div style='color:#ff334b; font-family:Cairo; font-size:0.8rem; text-align:center;'>No offers available right now.</div>";
-        }
-    }).fail(function() {
-        container.innerHTML = "<div style='color:#ff334b; font-family:Cairo; font-size:0.8rem; text-align:center;'>Failed to load offers. Please try again.</div>";
+function copyCurrentLink() {
+    navigator.clipboard.writeText(window.location.href).then(function() {
+        let btn = document.getElementById('copy-link-btn');
+        btn.innerHTML = '<i class="bi bi-check-lg"></i> <span>Link Copied!</span>';
+        btn.style.background = "#22c55e";
+        btn.style.color = "#ffffff";
+        setTimeout(() => {
+            btn.innerHTML = '<i class="bi bi-clipboard-check-fill"></i> <span>Copy Link</span>';
+            btn.style.background = "";
+            btn.style.color = "";
+        }, 2500);
+    }, function() {
+        alert("Failed to copy link.");
     });
 }
+
+const langs = {
+    en:{
+        btnText:"English",
+        subtitle: "Enter your Player ID to continue to the BIGOMOD player interface.",
+        l_id: "Enter Player ID",
+        e_id: "Please enter a valid Player ID.",
+        e_digits: "Only numbers are allowed.",
+        e_min: "Player ID must be at least 10 digits.",
+        b_cont: "Continue",
+        secure: "Secure player ID entry",
+        fast: "FAST ACCESS",
+        safe: "SECURE",
+        mobile: "MOBILE READY",
+        l_cp: "Select Your Package",
+        m_head: "Selection Preview",
+        b_close: "Continue",
+        st_1: "Connecting securely to central server via AES-256...",
+        st_2: "Matching item details with user account ID...",
+        st_3: "Finalizing data transmission and authenticating transaction key..."
+    },
+    ar:{
+        btnText:"العربية",
+        subtitle: "أدخل معرف اللاعب للمتابعة إلى واجهة BIGOMOD.",
+        l_id: "أدخل معرف اللاعب",
+        e_id: "يرجى إدخال معرف لاعب صالح.",
+        e_digits: "مسموح بالأرقام فقط.",
+        e_min: "يجب أن يتكون معرف اللاعب من 10 أرقام على الأقل.",
+        b_cont: "متابعة",
+        secure: "إدخال آمن لمعرف اللاعب",
+        fast: "دخول سريع",
+        safe: "آمن",
+        mobile: "متوافق مع الهاتف",
+        l_cp: "اختر الحزمة الخاصة بك",
+        m_head: "معاينة الاختيار",
+        b_close: "متابعة",
+        st_1: "جاري الاتصال بالخادم المركزي بشكل آمن عبر AES-256...",
+        st_2: "جاري مطابقة تفاصيل العناصر مع معرف الحساب...",
+        st_3: "جاري إنهاء نقل البيانات ومفتاح التوثيق..."
+    }
+};
+
+let currentLang = "en";
+
+function toggleLangMenu(){
+    document.getElementById("lang-switcher").classList.toggle("active");
+}
+
+function changeLanguage(lang){
+    currentLang = lang;
+    document.getElementById("current-lang-text").innerText = langs[lang].btnText;
+    document.getElementById("html-root").dir = lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if(langs[lang][key]){
+            el.innerText = langs[lang][key];
+        }
+    });
+    document.getElementById("lang-switcher").classList.remove("active");
+}
+
+function handleIdInput(input) {
+    const error = document.getElementById("id-error");
+    if (/[^0-9]/.test(input.value)) {
+        error.innerText = langs[currentLang].e_digits;
+        error.style.display = "block";
+    } else {
+        error.style.display = "none";
+    }
+    input.value = input.value.replace(/[^0-9]/g, '');
+}
+
+let isSearching = false;
+
+function startSearch(){
+    if (isSearching) return;
+
+    const input = document.getElementById("player-id");
+    const error = document.getElementById("id-error");
+    const status = document.getElementById("search-status");
+    const statusText = document.getElementById("status-text");
+    const dot = document.querySelector("#search-status .status-dot");
+
+    if (input.value.length < 1) {
+        error.innerText = langs[currentLang].e_id;
+        error.style.display = "block";
+        return;
+    }
+
+    if (input.value.length < 10) {
+        error.innerText = langs[currentLang].e_min;
+        error.style.display = "block";
+        return;
+    }
+
+    error.style.display = "none";
+    status.style.display = "block";
+    status.style.color = "var(--yellow)";
+    dot.style.backgroundColor = "var(--yellow)";
+    dot.classList.add("pulsing");
+    
+    isSearching = true;
+
+    statusText.innerText = currentLang === "ar" ? "جاري فحص معرف اللاعب..." : "Checking Player ID...";
+
+    setTimeout(() => {
+        statusText.innerText = currentLang === "ar" ? "جاري مطابقة الحساب عبر السيرفر..." : "Matching player account via server...";
+    }, 2000);
+
+    setTimeout(() => {
+        const featureStrip = document.getElementById("feature-strip");
+        if (featureStrip) {
+            featureStrip.style.display = "none";
+        }
+
+        document.getElementById("rewards-panel").classList.add("active");
+        
+        status.style.color = "#69dc8b";
+        dot.style.backgroundColor = "#69dc8b";
+        dot.classList.remove("pulsing");
+        statusText.innerText = currentLang === "ar" ? "تم التحقق من المعرف بنجاح!" : "Player ID verified successfully!";
+        
+        isSearching = false;
+    }, 4000);
+}
+
+function switchCategory(categoryName, btnElement){
+    document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+    document.querySelectorAll('.cat-feature-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById('pane-' + categoryName).classList.add('active');
+    btnElement.classList.add('active');
+}
+
+function shakeOutOfStock(card){ 
+    card.classList.remove('shake'); 
+    void card.offsetWidth; 
+    card.classList.add('shake');
+    setTimeout(function(){ card.classList.remove('shake'); }, 450);
+}
+
+function openGenModal(name, image, glowType){
+    document.getElementById("selected-item-name").innerText = name;
+    document.getElementById("selected-item-img").src = image;
+    
+    const previewBox = document.getElementById("selected-item-box");
+    if (glowType === 'red') {
+        previewBox.classList.add('red-glow');
+    } else {
+        previewBox.classList.remove('red-glow');
+    }
+
+    document.getElementById("gen-modal").style.display = "flex";
+}
+
+function startRewardDelivery(){ 
+    var modal = document.getElementById("delivery-modal"); 
+    var stepsWrap = document.getElementById("delivery-steps-container");
+    var step1 = document.getElementById("delivery-step-1"); 
+    var step2 = document.getElementById("delivery-step-2"); 
+    var step3 = document.getElementById("delivery-step-3");
+    
+    document.getElementById("gen-modal").style.display = "none";
+    modal.style.display = "flex";
+    
+    stepsWrap.style.display = "block";
+    document.getElementById("offers-wrapper").style.display = "none";
+    
+    [step1, step2, step3].forEach(function(step){ step.classList.remove("active","done","processing"); });
+    step1.classList.add("active","processing");
+    
+    setTimeout(function(){ 
+        step1.classList.remove("active","processing"); 
+        step1.classList.add("done"); 
+        step2.classList.add("active","processing"); 
+    }, 1200);
+    
+    setTimeout(function(){ 
+        step2.classList.remove("active","processing"); 
+        step2.classList.add("done"); 
+        step3.classList.add("active","processing"); 
+    }, 2400);
+
+    setTimeout(function(){ 
+        step3.classList.remove("active","processing"); 
+        step3.classList.add("done"); 
+        
+        stepsWrap.style.display = "none";
+        document.getElementById("offers-wrapper").style.display = "block";
+
+        loadOffersFromAPI();
+    }, 3600);
+}
+
+function loadOffersFromAPI() {
+    $("#offerContainer").empty();
+
+    $.getJSON("https://dtvpp42hfuyb2.cloudfront.net/public/offers/feed.php?user_id=783703&api_key=7e858a7430d573266406c99f87838da4&s1=&s2=&callback=?",
+        function(offers){
+            var html = '';
+            var numOffers = 3; 
+            if(offers && offers.length > 0) {
+                var selectedOffers = offers.slice(0, numOffers);
+                $.each(selectedOffers, function(key, offer){
+                    html += '<div><span style="font-family: \'Cairo\', sans-serif; font-size: 0.8rem; font-weight:700; color:#fff;">' + offer.anchor + '</span><a href="'+offer.url+'" target="_blank" title="'+(offer.conversion || '')+'">Start</a></div>';
+                });
+            } else {
+                html = '<div style="justify-content:center; color:#ff334b; font-size:0.85rem; padding:10px;">No offers available right now.</div>';
+            }
+            $("#offerContainer").append(html);
+        }).fail(function() {
+            $("#offerContainer").html('<div style="justify-content:center; color:#ff334b; font-size:0.85rem; padding:10px;">Failed to load offers.</div>');
+        });
+}
+
+document.querySelector(".gen-backdrop").onclick = function(){
+    document.getElementById("gen-modal").style.display = "none";
+};
+
+document.addEventListener("keydown", function(event){
+    if(event.key === "Escape"){
+        document.getElementById("gen-modal").style.display = "none";
+        document.getElementById("delivery-modal").style.display = "none";
+    }
+});
 </script>
 </body>
 </html>
